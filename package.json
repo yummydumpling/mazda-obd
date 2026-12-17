@@ -1,0 +1,10 @@
+{
+  "name": "mazda-obd",
+  "version": "1.0.0",
+  "private": true,
+  "description": "OBD-II diagnostic PWA for a BLE ELM327 adapter",
+  "type": "module",
+  "scripts": {
+    "test": "node --test"
+  }
+}
