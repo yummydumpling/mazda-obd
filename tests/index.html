@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unit tests</title>
+<style>
+  body { font: 16px/1.5 system-ui, sans-serif; margin: 24px; color-scheme: light dark; }
+  .fail { color: #dc3c3d; white-space: pre-wrap; }
+</style>
+<!-- Runs the same test files as `node --test`, for when Node is not installed. -->
+<script type="importmap">
+  { "imports": { "node:test": "./browser/test.js", "node:assert/strict": "./browser/assert.js" } }
+</script>
+<h1 id="summary">Running…</h1>
+<ul id="results"></ul>
+<script type="module">
+  import { run } from './browser/test.js';
+  await Promise.all(['elm', 'decode', 'session', 'analysis'].map((f) => import(`./${f}.test.js`)));
+  await run();
+</script>
+</html>
